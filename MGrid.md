@@ -4,7 +4,7 @@ DataSource is IEnumerable, and is i.e. the IQueryable of an Database Table.
 
 Simple example
 
-```
+```html
 <MGrid DataSource="Model">
     <MGridColumns>
         <MGridColumn Property="Name" HeaderText="Person" />
@@ -15,7 +15,7 @@ Simple example
 
 More complex example
 
-```
+```html
 <MGrid DataSource="Model"
            EnableEditing="mUserPermissions.CanEdit" EnableDeleting="mUserPermissions.CanEdit" EnableUserSorting="true" EnableFilterRow="true" EnableExport="true"
            ToolbarItems="ToolbarItem.Add">
