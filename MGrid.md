@@ -1,8 +1,15 @@
+## DataSources
 
-DataSource is IEnumerable, and is i.e. the IQueryable of an Database Table.
+The MGrid can handle two different DataSources.
+
+If you can, use the Property `DataSource` which is an IEnumerable. A common source could be the IQueryable of an Database Table i.e. nHibernate.
+
+An alternative DataSource is the IMGridDataAdapter. It must be used in an Async Context, because `DataSource` does not support Async Operations.
+For Client Side Blazor there is an Adapter for an Odata Webservice:
+[MComponents.Simple.Odata.Client](https://github.com/manureini/MComponents.Simple.Odata.Client)
 
 
-Simple example
+## Simple example
 
 ```html
 <MGrid DataSource="Model">
@@ -13,19 +20,18 @@ Simple example
 </MGrid>
 ```
 
-More complex example
+## More complex example
 
 ```html
 <MGrid DataSource="Model"
-           EnableEditing="mUserPermissions.CanEdit" EnableDeleting="mUserPermissions.CanEdit" EnableUserSorting="true" EnableFilterRow="true" EnableExport="true"
+           EnableEditing="mUserPermissions.CanEdit" EnableDeleting="mUserPermissions.CanEdit" EnableUserSorting="true" EnableFilterRow="true" EnableExport="true" EnableSaveState="true"
            ToolbarItems="ToolbarItem.Add">
 
         <MGridColumns>
             <MGridColumn Property=@($"{nameof(WorkTime.Tenure)}.{nameof(WorkTime.Tenure.Person)}.{nameof(WorkTime.Tenure.Person.Display)}") HeaderText="Person" />
 
             <MGridColumn Property=@nameof(WorkTime.StartTime) HeaderText="Start" />
-            <MGridColumn Property=@nameof(WorkTime.EndTime) HeaderText="End" />
-            <MGridColumn Property=@nameof(WorkTime.TipIncluded) HeaderText="Trinkgeldpauschale" />
+ 
 
             <MGridColumn Property=@nameof(WorkTime.HoursAtWork) HeaderText="Hours" Attributes="new[] { new ReadOnlyAttribute()}" EnableFilter="false" />
 
@@ -46,6 +52,12 @@ More complex example
                 </CellTemplate>
             </MGridComplexPropertyColumn>
 
+            <MGridComplexPropertyColumn T="IMonitor" TProperty="MonitorRail" Property=@nameof(IMonitor.MonitorRail)
+                                        Comparer="new NameableComparer()" EnableSorting="true"
+                                        ReferencedPropertyToDisplay="@nameof(MonitorRail.Name)"
+                                        ReferencedValues="mMonitorRails">
+            </MGridComplexPropertyColumn>
+
             <MGridColumn Property=@nameof(WorkTime.YearsWorked) HeaderText="Dienstjahre"></MGridColumn>
             <MGridActionColumn T="WorkTime" class="table-content-fit" HeaderText="Aktionen" Identifier="Actions"></MGridActionColumn>
         </MGridColumns>
@@ -55,3 +67,15 @@ More complex example
         <MGridEvents T=WorkTime OnBeginEdit="OnBeginEdit" OnBeginAdd="OnBeginAdd" OnAfterDelete="OnAfterDelete" />
     </MGrid>
 ```
+
+## Persist state
+
+Set `EnableSaveState="true"` to persist the current page, filter, sorting and selected row to the local storage of the browser.
+
+When you are using a `MGridComplexPropertyColumn` the `ReferencedValues` must be passed as a parameter, so the grid is able to retrieve the stored value.
+The Id of the referenced value will be stored in the browser.
+
+
+
+
+
