@@ -28,11 +28,11 @@ For Client Side Blazor there is an Adapter for an Odata Webservice:
            ToolbarItems="ToolbarItem.Add">
 
         <MGridColumns>
-            <MGridColumn Property=@($"{nameof(WorkTime.Tenure)}.{nameof(WorkTime.Tenure.Person)}.{nameof(WorkTime.Tenure.Person.Display)}") HeaderText="Person" />
 
             <MGridColumn Property=@nameof(WorkTime.StartTime) HeaderText="Start" />
- 
 
+            <MGridColumn Property=@($"{nameof(WorkTime.Tenure)}.{nameof(WorkTime.Tenure.Person)}.{nameof(WorkTime.Tenure.Person.Display)}") HeaderText="Person" />
+ 
             <MGridColumn Property=@nameof(WorkTime.HoursAtWork) HeaderText="Hours" Attributes="new[] { new ReadOnlyAttribute()}" EnableFilter="false" />
 
             <MGridComplexPropertyColumn Identifier="job" T="WorkTime" TProperty="Job" Property=@nameof(WorkTime.Job) >
@@ -58,8 +58,7 @@ For Client Side Blazor there is an Adapter for an Odata Webservice:
                                         ReferencedValues="mMonitorRails">
             </MGridComplexPropertyColumn>
 
-            <MGridColumn Property=@nameof(WorkTime.YearsWorked) HeaderText="Dienstjahre"></MGridColumn>
-            <MGridActionColumn T="WorkTime" class="table-content-fit" HeaderText="Aktionen" Identifier="Actions"></MGridActionColumn>
+            <MGridActionColumn T="WorkTime" class="table-content-fit" HeaderText="Aktionen" Identifier="Actions" />
         </MGridColumns>
 
         <MGridPager />
