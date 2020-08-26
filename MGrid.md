@@ -1,6 +1,6 @@
 ## DataSources
 
-The MGrid can handle two different DataSources.
+The MGrid can handle two different data sources.
 
 If you can, use the Property `DataSource` which is an IEnumerable. A common source could be the IQueryable of an Database Table i.e. nHibernate.
 
